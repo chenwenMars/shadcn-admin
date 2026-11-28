@@ -70,8 +70,6 @@ If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest 
 
 **Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
 
-**Auth (partial):** [Clerk](https://go.clerk.com/GttUAaK)
-
 ## Run Locally
 
 Clone the project
@@ -86,7 +84,7 @@ Go to the project directory
   cd shadcn-admin
 ```
 
-Install dependencies
+Install dependencies (pnpm 10 or newer)
 
 ```bash
   pnpm install
