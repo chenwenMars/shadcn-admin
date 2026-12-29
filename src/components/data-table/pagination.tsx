@@ -1,4 +1,5 @@
-import { type Table } from '@tanstack/react-table'
+import { useId } from 'react'
+import { type ReactTable, type RowData } from '@tanstack/react-table'
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,19 +15,22 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { type DataTableFeatures } from './features'
 
-type DataTablePaginationProps<TData> = {
-  table: Table<TData>
+type DataTablePaginationProps<TData extends RowData> = {
+  table: ReactTable<DataTableFeatures, TData>
   className?: string
 }
 
-export function DataTablePagination<TData>({
+export function DataTablePagination<TData extends RowData>({
   table,
   className,
 }: DataTablePaginationProps<TData>) {
-  const currentPage = table.getState().pagination.pageIndex + 1
+  const { pageIndex, pageSize } = table.state.pagination
+  const currentPage = pageIndex + 1
   const totalPages = table.getPageCount()
   const pageNumbers = getPageNumbers(currentPage, totalPages)
+  const rowsPerPageId = useId()
 
   return (
     <div
@@ -43,13 +47,16 @@ export function DataTablePagination<TData>({
         </div>
         <div className='flex items-center gap-2 @max-2xl/content:flex-row-reverse'>
           <Select
-            value={`${table.getState().pagination.pageSize}`}
+            value={`${pageSize}`}
             onValueChange={(value) => {
               table.setPageSize(Number(value))
             }}
           >
-            <SelectTrigger className='h-8 w-17.5'>
-              <SelectValue placeholder={table.getState().pagination.pageSize} />
+            <SelectTrigger
+              className='h-8 w-17.5'
+              aria-labelledby={rowsPerPageId}
+            >
+              <SelectValue placeholder={pageSize} />
             </SelectTrigger>
             <SelectContent side='top'>
               {[10, 20, 30, 40, 50].map((pageSize) => (
@@ -59,7 +66,9 @@ export function DataTablePagination<TData>({
               ))}
             </SelectContent>
           </Select>
-          <p className='hidden text-sm font-medium sm:block'>Rows per page</p>
+          <p id={rowsPerPageId} className='hidden text-sm font-medium sm:block'>
+            Rows per page
+          </p>
         </div>
       </div>
 
