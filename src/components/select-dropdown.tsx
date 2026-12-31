@@ -1,6 +1,5 @@
 import { Loader } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { FormControl } from '@/components/ui/form'
 import {
   Select,
   SelectContent,
@@ -18,7 +17,10 @@ type SelectDropdownProps = {
   disabled?: boolean
   className?: string
   isControlled?: boolean
-}
+} & Pick<
+  React.ComponentProps<typeof SelectTrigger>,
+  'id' | 'aria-invalid' | 'aria-describedby'
+>
 
 export function SelectDropdown({
   defaultValue,
@@ -29,18 +31,21 @@ export function SelectDropdown({
   disabled,
   className = '',
   isControlled = false,
+  ...triggerProps
 }: SelectDropdownProps) {
   const defaultState = isControlled
     ? { value: defaultValue, onValueChange }
     : { defaultValue, onValueChange }
   return (
     <Select {...defaultState}>
-      <FormControl>
-        <SelectTrigger disabled={disabled} className={cn(className)}>
-          <SelectValue placeholder={placeholder ?? 'Select'} />
-        </SelectTrigger>
-      </FormControl>
-      <SelectContent>
+      <SelectTrigger
+        {...triggerProps}
+        disabled={disabled}
+        className={cn(className)}
+      >
+        <SelectValue placeholder={placeholder ?? 'Select'} />
+      </SelectTrigger>
+      <SelectContent position='popper' align='start'>
         {isPending ? (
           <SelectItem disabled value='loading' className='h-14'>
             <div className='flex items-center justify-center gap-2'>
