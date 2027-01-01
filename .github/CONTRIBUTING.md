@@ -22,7 +22,7 @@ Thank you for considering contributing to **shadcn-admin**! Every contribution i
    git clone https://github.com/your-username/shadcn-admin.git
    ```
 
-3. **Install dependencies** (pnpm 10 or newer):
+3. **Install dependencies** (a recent pnpm 10 or newer: it switches to the version `package.json` pins):
 
    ```bash
    pnpm install
@@ -37,7 +37,7 @@ Thank you for considering contributing to **shadcn-admin**! Every contribution i
 5. Create a new branch for your contribution:
 
    ```bash
-   git checkout -b feature/your-feature
+   git checkout -b feat/your-feature
    ```
 
 ---
@@ -58,11 +58,13 @@ Thank you for considering contributing to **shadcn-admin**! Every contribution i
 - Ensure your code is **type-safe** with **TypeScript**.
 - Maintain consistency with the existing code structure.
 
-> **Tips!** Before submitting your changes, run the following commands:
+> **Tips!** Before submitting your changes, run the same checks as CI:
 
 ```bash
-pnpm lint && pnpm format && pnpm knip && pnpm build
+pnpm lint && pnpm format:check && pnpm test && pnpm build
 ```
+
+`pnpm format` fixes formatting. The tests run in Chromium: install it once with `pnpm test:browser:install` (on Linux this also installs system libraries and asks for sudo). `pnpm knip` (unused files and dependencies) is optional.
 
 ---
 
